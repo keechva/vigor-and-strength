@@ -1,90 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import {
+  ADDON_LABELS,
+  ADDON_TOOLTIPS,
+  PROGRAMS,
+  BANYA_APPLY_EVENT,
+  peopleWord,
+  type AddonKey,
+  type BanyaApplyDetail,
+} from "@/app/_lib/data/banya-addons";
 
-const ADDON_LABELS: Record<string, string> = {
-  venik: "веник",
-  scrub: "скрабирование",
-  aroma: "ароматерапия",
-  sound: "звукотерапия",
-  tea: "чай",
-  tactile: "работа с телом после пара",
-  four_hands: "в четыре руки",
-};
-
-const ADDON_TOOLTIPS: Record<string, string> = {
-  venik: "Берёза, дуб, эвкалипт, хвоя. Выбираем заранее или на месте.",
-  scrub: "Соль или кофе. На прогретой коже эффект иной.",
-  aroma: "Эфирные масла на камни — пар приобретает характер.",
-  sound: "Поющие чаши в паузах между заходами.",
-  tea: "Сборы своего приготовления — согревающие или восстанавливающие.",
-  tactile:
-    "Тактильное восстановление. После пара мышцы и кожа отзываются иначе.",
-  four_hands:
-    "Два мастера работают одновременно — другой уровень глубины.",
-};
-
-type Program = {
-  key: string;
-  name: string;
-  desc: string;
-  composition: string[];
-  defaultPeople?: number;
-};
-
-const PROGRAMS: Program[] = [
-  {
-    key: "klassika",
-    name: "Знакомство",
-    desc: "Для тех, кто впервые. Спокойное парение и чай — без лишних слоёв, чтобы понять, как вам подходит.",
-    composition: ["venik", "tea"],
-    defaultPeople: 1,
-  },
-  {
-    key: "vosstanovlenie",
-    name: "Восстановление",
-    desc: "Когда тело устало и нужно его отпустить. После плотной недели, дальней дороги или тяжёлой тренировки.",
-    composition: ["scrub", "tactile", "tea"],
-    defaultPeople: 1,
-  },
-  {
-    key: "sensornaya",
-    name: "Сенсорная",
-    desc: "Когда хочется не телесной нагрузки, а ощущения момента. С ароматами и звуком — без интенсивной работы с телом.",
-    composition: ["aroma", "sound"],
-    defaultPeople: 1,
-  },
-  {
-    key: "intensiv",
-    name: "Интенсив",
-    desc: "Когда обычной бани мало. Два мастера работают одновременно — это короче по времени и глубже по эффекту.",
-    composition: ["tactile", "four_hands"],
-    defaultPeople: 1,
-  },
-  {
-    key: "polny_relaks",
-    name: "Не торопиться",
-    desc: "Когда хочется выключиться полностью. Всё включено, без счёта времени — от двух часов и больше.",
-    composition: ["venik", "scrub", "aroma", "sound", "tea", "tactile"],
-  },
-  {
-    key: "kompaniya",
-    name: "Компанией",
-    desc: "Для дней рождения, мальчишников, корпоративов, сборов после походов. До пятнадцати человек, программу подстраиваем под группу.",
-    composition: [],
-    defaultPeople: 10,
-  },
-];
-
-export const BANYA_APPLY_EVENT = "banya:apply";
-
-export type BanyaApplyDetail = {
-  direction: "Баня";
-  message: string;
-  program?: string;
-  people?: number;
-  addons?: string[];
-};
+export { BANYA_APPLY_EVENT } from "@/app/_lib/data/banya-addons";
+export type { BanyaApplyDetail } from "@/app/_lib/data/banya-addons";
 
 export function BanyaConfigurator() {
   const [program, setProgram] = useState<string>("");
@@ -130,7 +58,8 @@ export function BanyaConfigurator() {
     const prog = PROGRAMS.find((p) => p.key === program);
     if (prog) parts.push(`программа: ${prog.name}`);
     for (const k of addons) {
-      if (ADDON_LABELS[k]) parts.push(ADDON_LABELS[k]);
+      const key = k as AddonKey;
+      if (ADDON_LABELS[key]) parts.push(ADDON_LABELS[key]);
     }
     return parts.join(" · ");
   }
@@ -265,7 +194,7 @@ export function BanyaConfigurator() {
                     className={`banya-config__addon-tooltip${openTooltip === key ? " is-open" : ""}`}
                     role="tooltip"
                   >
-                    {ADDON_TOOLTIPS[key]}
+                    {ADDON_TOOLTIPS[key as AddonKey]}
                   </span>
                 </div>
               ))}
@@ -290,11 +219,3 @@ export function BanyaConfigurator() {
   );
 }
 
-function peopleWord(n: number): string {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod100 >= 11 && mod100 <= 14) return "человек";
-  if (mod10 === 1) return "человек";
-  if (mod10 >= 2 && mod10 <= 4) return "человека";
-  return "человек";
-}

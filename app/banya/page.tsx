@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BanyaHero } from "../_components/banya/BanyaHero";
 import { BanyaIntro } from "../_components/banya/BanyaIntro";
 import { BanyaAddons } from "../_components/banya/BanyaAddons";
-import { BanyaConfigurator } from "../_components/banya/BanyaConfigurator";
+import { BanyaConfiguratorE } from "../_components/banya/BanyaConfiguratorE";
 import { BanyaCrossLinks } from "../_components/banya/BanyaCrossLinks";
 import { BanyaContact } from "../_components/banya/BanyaContact";
 import { Masters } from "../_components/Masters";
@@ -21,7 +21,7 @@ export default function BanyaPage() {
       <div className="bridge-warm-in" aria-hidden="true" />
       <BanyaIntro />
       <BanyaAddons />
-      <BanyaConfigurator />
+      <BanyaConfiguratorE />
       <Masters
         title="Мастера"
         filterDirection="banya"
